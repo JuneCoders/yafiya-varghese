@@ -200,6 +200,7 @@
     [data-theme="dark"] .theme-toggle .sun-icon { display: block; }
     [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
 
+    /* ===== RESUME BUTTON (anchor link to PDF) ===== */
     .resume-btn {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 9px 16px; border-radius: 4px;
@@ -736,13 +737,13 @@
       </a>
 
       <div class="nav-tools">
-        <!-- Resume Download -->
-        <button class="resume-btn" id="resumeBtn" aria-label="Download resume">
+        <!-- Resume Download: direct link to PDF file -->
+        <a class="resume-btn" id="resumeBtn" href="assets/Yafiya_Varghese.pdf" download="Yafiya-Varghese-Resume.pdf" aria-label="Download resume PDF">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
           </svg>
           <span>Resume</span>
-        </button>
+        </a>
 
         <!-- Theme Toggle -->
         <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
@@ -981,141 +982,27 @@
       showToast(newTheme === "dark" ? "Dark mode enabled" : "Light mode enabled");
     });
 
-    // === Resume Download (generates a styled PDF via print dialog) ===
+    // === Resume Button: show a subtle toast, then let the browser download the PDF ===
     const resumeBtn = document.getElementById("resumeBtn");
 
     resumeBtn.addEventListener("click", () => {
-      showToast("Opening print dialog — choose 'Save as PDF' to download");
+      showToast("Downloading resume PDF…");
+      // The anchor's href + download attribute handles the actual download.
+      // If the file is missing, we detect it gracefully below.
+      const pdfPath = resumeBtn.getAttribute("href");
 
-      // Build a clean, print-friendly resume document
-      const resumeHTML = `
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <meta charset="utf-8">
-          <title>Yafiya Varghese — Resume</title>
-          <style>
-            * { box-sizing: border-box; margin: 0; padding: 0; }
-            body {
-              font-family: 'DM Sans', Arial, sans-serif;
-              color: #202b29;
-              line-height: 1.6;
-              padding: 48px 56px;
-              max-width: 820px;
-              margin: 0 auto;
-              background: #fff;
+      // Optional: check if the PDF exists (only works when served via HTTP)
+      if (window.fetch && location.protocol !== "file:") {
+        fetch(pdfPath, { method: "HEAD" })
+          .then((res) => {
+            if (!res.ok) {
+              showToast("Resume file not found. Please upload assets/Yafiya-Varghese-Resume.pdf");
             }
-            .header { border-bottom: 3px solid #315e52; padding-bottom: 20px; margin-bottom: 24px; }
-            h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
-            .subtitle { color: #315e52; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
-            .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12px; color: #687572; }
-            .contact span { display: inline-flex; align-items: center; gap: 5px; }
-            h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600; color: #315e52; margin: 24px 0 10px; padding-bottom: 5px; border-bottom: 1px solid #dce3df; }
-            p, li { font-size: 12px; color: #3c4a45; line-height: 1.7; }
-            ul { padding-left: 18px; }
-            li { margin-bottom: 5px; }
-            .job-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-            .job-title { font-size: 14px; font-weight: 700; }
-            .job-meta { font-size: 11px; color: #687572; }
-            .job-place { font-size: 12px; color: #315e52; font-weight: 600; margin-bottom: 6px; }
-            .skills-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-            .skills-list span { background: #e9efeb; color: #315e52; font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
-            .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
-            .edu-item { margin-bottom: 8px; }
-            .edu-item strong { font-size: 12.5px; }
-            .edu-item span { display: block; font-size: 11px; color: #687572; }
-            .footer-note { margin-top: 30px; padding-top: 14px; border-top: 1px solid #dce3df; font-size: 10px; color: #8a9691; text-align: center; }
-            @media print {
-              body { padding: 30px 40px; }
-              h2 { page-break-after: avoid; }
-            }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <h1>Yafiya Varghese</h1>
-            <div class="subtitle">MOH Licensed Registered Nurse</div>
-            <div class="contact">
-              <span>✉ yafiyavarghe777@gmail.com</span>
-              <span>☎ +971 56 460 0915</span>
-              <span>⌖ Sharjah, UAE</span>
-              <span>▣ Visit Visa</span>
-            </div>
-          </div>
-
-          <h2>Professional Summary</h2>
-          <p>Qualified nursing professional committed to upholding the highest standards of patient care with integrity, diligence, and professionalism. Dedicated to supporting healthcare teams with reliability and loyalty while continually developing clinical experience through hands-on practice and evidence-based learning. Seeking a nursing role to contribute to patient well-being, organizational excellence, and long-term service within a trusted healthcare institution.</p>
-
-          <h2>Professional Experience</h2>
-          <div class="job-header">
-            <span class="job-title">Staff Nurse – Medical &amp; Surgical Ward</span>
-            <span class="job-meta">10/08/2025 – 30/10/2026</span>
-          </div>
-          <div class="job-place">GEM Hospital &amp; Research Centre · Kerala, India</div>
-          <ul>
-            <li>Delivered comprehensive nursing care to adult medical and surgical patients following evidence-based clinical practices.</li>
-            <li>Performed thorough patient assessments and continuously monitored vital signs, identifying and reporting clinical changes promptly.</li>
-            <li>Administered oral, intravenous, intramuscular, and subcutaneous medications safely according to physician prescriptions.</li>
-            <li>Assisted in preoperative preparation and provided postoperative monitoring and recovery care.</li>
-            <li>Performed IV cannulation, managed intravenous fluids, and maintained vascular access devices.</li>
-            <li>Provided wound assessment, sterile dressing changes, and pressure injury prevention according to infection control protocols.</li>
-            <li>Assisted physicians during medical procedures, emergency interventions, and bedside treatments.</li>
-            <li>Collected blood samples and other diagnostic specimens while ensuring patient comfort and safety.</li>
-            <li>Collaborated with multidisciplinary healthcare teams to develop and implement individualized patient care plans.</li>
-          </ul>
-
-          <h2>Education</h2>
-          <div class="edu-item">
-            <strong>Bachelor of Science in Nursing</strong>
-            <span>Krishna Institute of Medical Science</span>
-          </div>
-
-          <h2>Certifications &amp; Licenses</h2>
-          <div class="grid-2">
-            <div class="edu-item"><strong>Basic Life Support (BLS)</strong><span>Basic Life Support Certification</span></div>
-            <div class="edu-item"><strong>MOH Registered Nurse</strong><span>Ministry of Health Registered Nurse</span></div>
-          </div>
-
-          <h2>Key Competencies</h2>
-          <div class="skills-list">
-            <span>Patient Care &amp; Compassionate Support</span>
-            <span>Vital Signs Monitoring &amp; Documentation</span>
-            <span>Medication Administration &amp; IV Insertion</span>
-            <span>Wound Dressing &amp; Basic First Aid</span>
-            <span>Surgical Instrument &amp; OR Prep</span>
-            <span>Time Management &amp; Task Prioritization</span>
-            <span>Healthcare Record Management &amp; Basic IT</span>
-          </div>
-
-          <h2>Languages</h2>
-          <p>English · Hindi · Malayalam</p>
-
-          <div class="footer-note">Yafiya Varghese — Registered Nurse (MOH) · Sharjah, UAE</div>
-        </body>
-        </html>
-      `;
-
-      // Open a new window, write the resume, and trigger print
-      const printWindow = window.open("", "_blank", "width=900,height=700");
-      if (!printWindow) {
-        showToast("Please allow pop-ups to download the resume");
-        return;
+          })
+          .catch(() => {
+            // Network error — let the browser handle the download attempt anyway
+          });
       }
-      printWindow.document.open();
-      printWindow.document.write(resumeHTML);
-      printWindow.document.close();
-
-      printWindow.onload = function () {
-        printWindow.focus();
-        printWindow.print();
-      };
-      // Fallback if onload already fired
-      setTimeout(() => {
-        try {
-          printWindow.focus();
-          printWindow.print();
-        } catch (e) { /* no-op */ }
-      }, 400);
     });
 
     // === Toast Helper ===
