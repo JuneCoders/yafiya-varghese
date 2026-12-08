@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yafiya Varghese — MOH Licensed Registered Nurse with Medical and Surgical Ward experience." />
+  <meta name="theme-color" content="#f7f8f6" />
+  <title>Yafiya Varghese | Registered Nurse (MOH)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    :root {
+      --ink: #202b29;
+      --muted: #687572;
+      --green: #315e52;
+      --green-dark: #23483f;
+      --sage: #e9efeb;
+      --cream: #f7f8f6;
+      --line: #dce3df;
+      --white: #fff;
+      --card-bg: #ffffff;
+      --body-bg: #f7f8f6;
+      --header-bg: rgba(247,248,246,.92);
+      --section-alt: #f1f4f1;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: rgba(35,72,63,0.08);
+      --transition-theme: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* ===== DARK MODE ===== */
+    [data-theme="dark"] {
+      --ink: #e8edea;
+      --muted: #a3b0ab;
+      --green: #6fb89a;
+      --green-dark: #2a5e4e;
+      --sage: #2a3a34;
+      --cream: #141c19;
+      --line: #2f3f38;
+      --white: #1e2a25;
+      --card-bg: #1e2a25;
+      --body-bg: #141c19;
+      --header-bg: rgba(20,28,25,.92);
+      --section-alt: #1a2620;
+      --shadow: rgba(0,0,0,0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--body-bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: var(--transition-theme);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .fade-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-up, .fade-left, .fade-right, .scale-in {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: var(--transition-theme);
+    }
+    .nav {
+      min-height: 78px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-size: 15px; font-weight: 700; letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 37px; height: 37px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--green); color: #fff;
+      font-family: var(--serif); font-size: 14px;
+      transition: transform 0.4s ease, background 0.3s;
+    }
+    .brand:hover .brand-mark {
+      transform: rotate(-8deg) scale(1.05);
+      background: var(--green-dark);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      color: var(--muted); font-size: 13px; font-weight: 600;
+    }
+    .nav-links a { transition: color .2s ease; position: relative; }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--green);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links .nav-cta {
+      padding: 11px 19px; color: #fff; background: var(--green);
+      border-radius: 4px; transition: background 0.3s, transform 0.2s;
+    }
+    .nav-links .nav-cta::after { display: none; }
+    .nav-links .nav-cta:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ===== THEME TOGGLE & RESUME BTN ===== */
+    .nav-tools {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .icon-btn {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: transparent; color: var(--ink);
+      cursor: pointer; transition: background 0.25s, border-color 0.25s, transform 0.2s;
+      font-size: 16px; line-height: 1; padding: 0;
+    }
+    .icon-btn:hover {
+      background: var(--sage);
+      border-color: var(--green);
+      transform: translateY(-1px);
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .theme-toggle .sun-icon { display: none; }
+    [data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+    [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+    .resume-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 4px;
+      background: var(--green); color: #fff;
+      font-size: 11px; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .resume-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .resume-btn svg { width: 14px; height: 14px; }
+
+    .menu-toggle {
+      display: none; border: 0; background: transparent;
+      padding: 8px; cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block; width: 23px; height: 2px; margin: 5px;
+      background: var(--ink); transition: 0.3s;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section { padding: 112px 0; position: relative; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 82px 0 30px;
+      background: radial-gradient(circle at 82% 35%, var(--sage) 0, transparent 34%), var(--body-bg);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-theme);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 10%; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(49,94,82,0.06);
+      animation: spin-slow 40s linear infinite;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 5%; left: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 1px dashed rgba(49,94,82,0.08);
+      animation: spin-slow 50s linear infinite reverse;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.12fr .88fr;
+      align-items: center; gap: 80px; min-height: 570px;
+      position: relative; z-index: 1;
+    }
+    .eyebrow {
+      margin: 0 0 22px; color: var(--green);
+      font-size: 10px; font-weight: 700; letter-spacing: .17em;
+    }
+    .status-dot {
+      display: inline-block; width: 7px; height: 7px;
+      margin-right: 8px; border-radius: 50%;
+      background: #77a48d; vertical-align: 1px;
+      animation: pulse-dot 2s infinite;
+    }
+    h1, h2 {
+      font-family: var(--serif); font-weight: 500;
+      letter-spacing: -.045em; line-height: 1.12;
+    }
+    h1 { margin-bottom: 24px; font-size: clamp(48px, 6.3vw, 76px); }
+    h1 em, h2 em { color: var(--green); font-weight: 500; }
+    .hero-lead {
+      max-width: 570px; margin-bottom: 30px;
+      color: var(--muted); font-size: 16px; line-height: 1.85;
+    }
+    .hero-actions, .contact-actions {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 13px;
+    }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 18px; min-height: 48px; padding: 0 21px;
+      border-radius: 4px; font-size: 12px; font-weight: 700;
+      transition: transform .2s, background .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .button::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+    .button:hover::before { left: 100%; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: #fff; }
+    .button-primary:hover { background: var(--green-dark); box-shadow: 0 6px 18px var(--shadow); }
+    .button-secondary { border: 1px solid var(--line); color: var(--ink); }
+    .button-secondary:hover { background: var(--sage); }
+    .hero-meta {
+      display: flex; gap: 58px; margin-top: 58px;
+      padding-top: 22px; border-top: 1px solid var(--line);
+    }
+    .hero-meta div { display: grid; gap: 3px; }
+    .meta-label {
+      color: var(--muted); font-size: 10px;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .hero-meta strong { font-size: 13px; font-weight: 600; }
+    .hero-visual {
+      position: relative; width: min(100%, 420px); justify-self: center;
+    }
+    .portrait-frame {
+      position: relative; height: 510px; overflow: hidden;
+      background: var(--sage); border-radius: 190px 190px 5px 5px;
+      box-shadow: 22px 22px 0 var(--sage);
+      transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.5s, background 0.35s;
+    }
+    .hero-visual:hover .portrait-frame {
+      transform: translateY(-6px);
+      box-shadow: 26px 26px 0 var(--sage);
+    }
+    .portrait-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center top; display: block;
+      transition: transform 0.7s ease;
+    }
+    .hero-visual:hover .portrait-frame img { transform: scale(1.03); }
+    .portrait-initials {
+      display: none; position: absolute; inset: 0;
+      place-items: center; color: var(--green);
+      font-family: var(--serif); font-size: 72px;
+    }
+    .portrait-fallback .portrait-initials { display: grid; }
+    .photo-caption {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 26px; color: var(--muted); font-size: 9px;
+      letter-spacing: .15em; font-weight: 700;
+    }
+    .caption-line { width: 38px; height: 1px; background: var(--green); }
+    .floating-card {
+      position: absolute; right: -45px; bottom: 82px;
+      display: flex; align-items: center; gap: 12px;
+      padding: 15px 19px; background: var(--card-bg);
+      box-shadow: 0 12px 35px var(--shadow); border-radius: 5px;
+      animation: float 5s ease-in-out infinite;
+      transition: transform 0.3s, background 0.35s;
+    }
+    .hero-visual:hover .floating-card {
+      transform: translateY(-4px) scale(1.02);
+    }
+    .floating-icon {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--sage); color: var(--green);
+      font-size: 18px;
+    }
+    .floating-card strong, .floating-card small { display: block; }
+    .floating-card strong { font-size: 11px; }
+    .floating-card small { color: var(--muted); font-size: 10px; }
+    .hero-bottom {
+      display: flex; align-items: center; gap: 18px;
+      margin-top: 58px; color: var(--muted); font-size: 9px;
+      font-weight: 700; letter-spacing: .16em;
+      position: relative; z-index: 1;
+    }
+    .hero-bottom-line { height: 1px; flex: 1; background: var(--line); }
+
+    /* ===== ABOUT ===== */
+    .about-section { background: var(--card-bg); transition: var(--transition-theme); }
+    .section-grid {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px;
+    }
+    .section-heading h2, .credentials-grid h2, .language-inner h2 {
+      margin: 0; font-size: clamp(37px, 4.2vw, 52px);
+    }
+    .about-text {
+      margin: 0 0 35px; color: var(--muted);
+      font-size: 15px; line-height: 1.95;
+    }
+    .quick-facts {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 22px 30px; padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .fact {
+      display: flex; align-items: center; gap: 12px; min-width: 0;
+      padding: 8px 10px; border-radius: 6px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .fact:hover {
+      background: var(--sage);
+      transform: translateX(3px);
+    }
+    .fact-icon {
+      width: 35px; height: 35px; flex: 0 0 35px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--sage); color: var(--green);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .fact:hover .fact-icon {
+      transform: scale(1.08) rotate(-5deg);
+    }
+    .fact small, .fact strong, .fact a { display: block; }
+    .fact small { color: var(--muted); font-size: 10px; }
+    .fact strong, .fact a {
+      overflow-wrap: anywhere; font-size: 12px; font-weight: 600;
+    }
+
+    /* ===== EXPERIENCE ===== */
+    .experience-section { background: var(--section-alt); transition: var(--transition-theme); }
+    .section-heading-wide {
+      display: flex; justify-content: space-between;
+      align-items: end; gap: 40px; margin-bottom: 48px;
+    }
+    .section-intro {
+      max-width: 360px; margin: 0 0 5px;
+      color: var(--muted); font-size: 13px; line-height: 1.8;
+    }
+    .experience-card {
+      padding: 40px 42px; background: var(--card-bg);
+      border: 1px solid var(--line); border-radius: 5px;
+      transition: box-shadow 0.4s, transform 0.3s, background 0.35s, border-color 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .experience-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--green);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.5s ease;
+    }
+    .experience-card:hover::before { transform: scaleY(1); }
+    .experience-card:hover {
+      box-shadow: 0 18px 40px var(--shadow);
+      transform: translateY(-2px);
+    }
+    .experience-top {
+      display: flex; justify-content: space-between;
+      align-items: start; gap: 25px;
+      padding-bottom: 29px; border-bottom: 1px solid var(--line);
+    }
+    .experience-type, .card-kicker {
+      color: var(--green); font-size: 9px;
+      font-weight: 700; letter-spacing: .14em;
+    }
+    .experience-top h3 {
+      margin: 10px 0 5px; font-family: var(--serif);
+      font-size: 25px; font-weight: 600; letter-spacing: -.025em;
+    }
+    .workplace { margin: 0; color: var(--muted); font-size: 12px; }
+    .workplace span { padding: 0 5px; color: var(--muted); }
+    .date-pill {
+      flex: 0 0 auto; padding: 9px 13px; border-radius: 30px;
+      background: var(--sage); color: var(--green);
+      font-size: 10px; font-weight: 700;
+      transition: background 0.3s, color 0.3s;
+    }
+    .experience-card:hover .date-pill {
+      background: var(--green);
+      color: #fff;
+    }
+    .responsibility-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0 35px; padding-top: 20px;
+    }
+    .responsibility {
+      display: flex; gap: 14px; padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.25s, padding-left 0.25s;
+      border-radius: 3px;
+    }
+    .responsibility:hover {
+      background: var(--sage);
+      padding-left: 6px;
+    }
+    .responsibility span, .skill-card span {
+      color: var(--muted); font-size: 10px; font-weight: 700;
+      transition: color 0.3s;
+    }
+    .responsibility:hover span { color: var(--green); }
+    .responsibility p {
+      margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75;
+    }
+
+    /* ===== CREDENTIALS ===== */
+    .credentials-section { background: var(--card-bg); transition: var(--transition-theme); }
+    .credentials-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 85px;
+    }
+    .credentials-grid h2 { margin-bottom: 35px; font-size: 39px; }
+    .credential-card {
+      display: flex; align-items: start; gap: 17px;
+      padding: 21px 0; border-top: 1px solid var(--line);
+      transition: transform 0.3s, background 0.3s;
+      border-radius: 4px;
+    }
+    .credential-card:hover {
+      transform: translateX(6px);
+      background: var(--sage);
+    }
+    .credential-symbol {
+      width: 39px; height: 39px; flex: 0 0 39px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--sage); color: var(--green); font-size: 19px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
+    }
+    .credential-card:hover .credential-symbol {
+      transform: rotate(10deg) scale(1.12);
+    }
+    .credential-card h3 {
+      margin: 5px 0 4px; font-family: var(--serif);
+      font-size: 18px; font-weight: 600;
+    }
+    .credential-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .certifications .credential-card + .credential-card {
+      border-top: 0; padding-top: 8px;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-section { background: var(--section-alt); transition: var(--transition-theme); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .skill-card {
+      min-height: 145px; padding: 22px; background: var(--card-bg);
+      border: 1px solid var(--line);
+      transition: transform .3s, box-shadow .3s, border-color .3s, background 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .skill-card:hover::after { transform: scaleX(1); }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px var(--shadow);
+      border-color: var(--green);
+    }
+    .skill-card h3 {
+      max-width: 220px; margin: 25px 0 0;
+      font-size: 13px; line-height: 1.55; font-weight: 600;
+      transition: color 0.3s;
+    }
+    .skill-card:hover h3 { color: var(--green); }
+
+    /* ===== LANGUAGE ===== */
+    .language-section { padding: 70px 0; background: var(--card-bg); transition: var(--transition-theme); }
+    .language-inner {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 30px;
+    }
+    .language-inner .eyebrow { margin-bottom: 10px; }
+    .language-inner h2 { font-size: 38px; }
+    .language-list { display: flex; flex-wrap: wrap; gap: 12px; }
+    .language-list span {
+      padding: 12px 23px; border: 1px solid var(--line);
+      border-radius: 30px; color: var(--muted);
+      font-size: 12px; font-weight: 600;
+      transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+      cursor: default;
+    }
+    .language-list span:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      padding: 100px 0; background: var(--green-dark);
+      color: #fff; text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-theme);
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -20%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-section::after {
+      content: '';
+      position: absolute;
+      bottom: -40%; right: -10%;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.025) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-inner { position: relative; z-index: 1; }
+    .contact-section .eyebrow { color: #b7d0c3; }
+    .contact-section h2 {
+      margin-bottom: 18px; font-size: clamp(42px, 5.5vw, 64px);
+    }
+    .contact-section h2 em { color: #b9d3c4; }
+    .contact-copy { margin-bottom: 28px; color: #d0ded6; font-size: 13px; }
+    .contact-actions { justify-content: center; }
+    .button-light { background: #fff; color: var(--green-dark); }
+    .button-light:hover { background: #f0f4f1; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+    .contact-phone {
+      padding: 12px 8px; color: #fff;
+      font-size: 13px; font-weight: 600;
+      position: relative;
+    }
+    .contact-phone::after {
+      content: '';
+      position: absolute;
+      bottom: 8px; left: 8px; right: 8px;
+      height: 1px; background: rgba(255,255,255,0.4);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .contact-phone:hover::after { transform: scaleX(1); }
+    .contact-details {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 12px 28px; margin-top: 45px;
+      color: #c0d2c8; font-size: 10px; letter-spacing: .04em;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer { padding: 24px 0; background: #1d3d35; color: #d4e0d9; }
+    .footer-inner {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .footer-brand { color: #fff; font-size: 12px; }
+    .footer-brand .brand-mark { width: 30px; height: 30px; background: #41695b; }
+    .footer p, .back-top {
+      margin: 0; color: #b8c9c0; font-size: 10px;
+    }
+    .back-top:hover { color: #fff; }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: var(--body-bg);
+      padding: 12px 24px; border-radius: 6px;
+      font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-grid { gap: 45px; }
+      .section-grid { gap: 55px; }
+      .floating-card { right: -18px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .credentials-grid { gap: 45px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 68px; left: 0; right: 0;
+        display: none; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 10px 18px 18px; background: var(--body-bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; }
+      .nav-links a::after { display: none; }
+      .nav-links .nav-cta { margin-top: 5px; text-align: center; }
+      .nav-tools { order: 2; }
+      .resume-btn span { display: none; }
+      .resume-btn { padding: 9px 11px; }
+      .section { padding: 76px 0; }
+      .hero { padding-top: 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-copy { order: 1; }
+      .hero-visual { order: 0; width: min(75%, 330px); }
+      .portrait-frame { height: 390px; }
+      .floating-card { right: -28px; bottom: 62px; padding: 11px 13px; }
+      h1 { font-size: clamp(43px, 12vw, 62px); }
+      .hero-lead { font-size: 14px; }
+      .hero-meta { gap: 30px; margin-top: 38px; }
+      .hero-bottom { margin-top: 45px; font-size: 8px; gap: 10px; }
+      .section-grid, .credentials-grid { grid-template-columns: 1fr; gap: 35px; }
+      .section-heading-wide { display: block; }
+      .section-intro { margin-top: 18px; }
+      .experience-card { padding: 27px 22px; }
+      .experience-top { display: block; }
+      .date-pill { display: inline-block; margin-top: 17px; }
+      .responsibility-grid { grid-template-columns: 1fr; }
+      .credentials-grid h2 { font-size: 35px; }
+      .language-inner { display: block; }
+      .language-list { margin-top: 25px; }
+      .contact-section { padding: 78px 0; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer p { order: 3; width: 100%; }
+    }
+    @media (max-width: 390px) {
+      .quick-facts { grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .hero-meta { gap: 20px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: 115px; }
+      .skill-card h3 { margin-top: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Yafiya Varghese home">
+        <span class="brand-mark">YV</span><span>Yafiya Varghese</span>
+      </a>
+
+      <div class="nav-tools">
+        <!-- Resume Download -->
+        <button class="resume-btn" id="resumeBtn" aria-label="Download resume">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow fade-up"><span class="status-dot"></span> MOH LICENSED REGISTERED NURSE</p>
+          <h1 class="fade-up">Compassionate care.<br><em>Professional</em> practice.</h1>
+          <p class="hero-lead fade-up">I’m Yafiya Varghese, a Registered Nurse with Medical and Surgical Ward experience, committed to safe, attentive and patient-centred care.</p>
+          <div class="hero-actions fade-up">
+            <a class="button button-primary" href="mailto:yafiyavarghe777@gmail.com">Contact me <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#experience">Explore experience</a>
+          </div>
+          <div class="hero-meta fade-up">
+            <div><span class="meta-label">Based in</span><strong>Sharjah, UAE</strong></div>
+            <div><span class="meta-label">Availability status</span><strong>Visit Visa</strong></div>
+          </div>
+        </div>
+        <div class="hero-visual fade-up">
+          <div class="portrait-frame">
+            <img src="assets/yafiya-profile.png" alt="Professional portrait of Yafiya Varghese" onerror="this.style.display='none'; this.parentElement.classList.add('portrait-fallback');" />
+            <div class="portrait-initials" aria-hidden="true">YV</div>
+          </div>
+          <div class="photo-caption"><span class="caption-line"></span><span>CARE • DILIGENCE • INTEGRITY</span></div>
+          <div class="floating-card"><span class="floating-icon">✚</span><span><strong>Patient-centred</strong><small>Care approach</small></span></div>
+        </div>
+      </div>
+      <div class="hero-bottom container fade-up">
+        <span>REGISTERED NURSE</span><span class="hero-bottom-line"></span><span>MEDICAL &amp; SURGICAL WARD</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="container section-grid">
+        <div class="section-heading fade-left">
+          <p class="eyebrow">01 / ABOUT ME</p>
+          <h2>Care with skill.<br><em>Kindness at heart.</em></h2>
+        </div>
+        <div class="about-content fade-right">
+          <p class="about-text">A qualified nursing professional committed to upholding the highest standards of patient care with integrity, diligence, and professionalism. Dedicated to supporting healthcare teams with reliability and loyalty while continually developing clinical experience through hands-on practice and evidence-based learning. Seeking a nursing role where I can contribute to patient well-being, organizational excellence, and long-term service within a trusted healthcare institution.</p>
+          <div class="quick-facts">
+            <div class="fact"><span class="fact-icon">✉</span><div><small>Email</small><a href="mailto:yafiyavarghe777@gmail.com">yafiyavarghe777@gmail.com</a></div></div>
+            <div class="fact"><span class="fact-icon">☎</span><div><small>Phone</small><a href="tel:+971564600915">0564600915</a></div></div>
+            <div class="fact"><span class="fact-icon">⌖</span><div><small>Location</small><strong>Sharjah, UAE</strong></div></div>
+            <div class="fact"><span class="fact-icon">▣</span><div><small>Visa status</small><strong>Visit Visa</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading section-heading-wide fade-up">
+          <div><p class="eyebrow">02 / PROFESSIONAL JOURNEY</p><h2>Clinical <em>experience</em></h2></div>
+          <p class="section-intro">Hands-on nursing practice supporting adult medical and surgical patients through assessment, treatment and recovery.</p>
+        </div>
+        <article class="experience-card scale-in">
+          <div class="experience-top">
+            <div><span class="experience-type">PROFESSIONAL EXPERIENCE</span><h3>Staff Nurse – Medical &amp; Surgical Ward</h3><p class="workplace">GEM Hospital &amp; Research Centre <span>·</span> Kerala, India</p></div>
+            <div class="date-pill">10/08/2025 – 30/10/2026</div>
+          </div>
+          <div class="responsibility-grid">
+            <div class="responsibility"><span>01</span><p>Delivered comprehensive nursing care to adult medical and surgical patients following evidence-based clinical practices.</p></div>
+            <div class="responsibility"><span>02</span><p>Performed thorough patient assessments and continuously monitored vital signs, identifying and reporting clinical changes promptly.</p></div>
+            <div class="responsibility"><span>03</span><p>Administered oral, intravenous, intramuscular, and subcutaneous medications safely according to physician prescriptions.</p></div>
+            <div class="responsibility"><span>04</span><p>Assisted in preoperative preparation and provided postoperative monitoring and recovery care.</p></div>
+            <div class="responsibility"><span>05</span><p>Performed IV cannulation, managed intravenous fluids, and maintained vascular access devices.</p></div>
+            <div class="responsibility"><span>06</span><p>Provided wound assessment, sterile dressing changes, and pressure injury prevention according to infection control protocols.</p></div>
+            <div class="responsibility"><span>07</span><p>Assisted physicians during medical procedures, emergency interventions, and bedside treatments.</p></div>
+            <div class="responsibility"><span>08</span><p>Collected blood samples and other diagnostic specimens while ensuring patient comfort and safety.</p></div>
+            <div class="responsibility"><span>09</span><p>Collaborated with multidisciplinary healthcare teams to develop and implement individualized patient care plans.</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section class="section credentials-section" id="education">
+      <div class="container credentials-grid">
+        <div class="fade-left">
+          <p class="eyebrow">03 / EDUCATION</p>
+          <h2>Academic <em>foundation</em></h2>
+          <div class="credential-card">
+            <span class="credential-symbol">✧</span>
+            <div><span class="card-kicker">DEGREE</span><h3>Bachelor of Science in Nursing</h3><p>Krishna Institute of Medical Science</p></div>
+          </div>
+        </div>
+        <div class="certifications fade-right">
+          <p class="eyebrow">04 / CERTIFICATIONS</p>
+          <h2>Professional <em>credentials</em></h2>
+          <div class="credential-card">
+            <span class="credential-symbol">＋</span>
+            <div><span class="card-kicker">CERTIFICATION</span><h3>Basic Life Support (BLS)</h3><p>Basic Life Support Certification</p></div>
+          </div>
+          <div class="credential-card">
+            <span class="credential-symbol">✓</span>
+            <div><span class="card-kicker">LICENSE</span><h3>MOH Registered Nurse</h3><p>Ministry of Health Registered Nurse</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading section-heading-wide fade-up">
+          <div><p class="eyebrow">05 / CLINICAL CAPABILITIES</p><h2>Key <em>competencies</em></h2></div>
+          <p class="section-intro">Core capabilities and practical skills listed in my nursing resume.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card scale-in"><span>01</span><h3>Patient Care &amp; Compassionate Support</h3></div>
+          <div class="skill-card scale-in"><span>02</span><h3>Vital Signs Monitoring &amp; Documentation</h3></div>
+          <div class="skill-card scale-in"><span>03</span><h3>Medication Administration &amp; IV Insertion</h3></div>
+          <div class="skill-card scale-in"><span>04</span><h3>Wound Dressing &amp; Basic First Aid</h3></div>
+          <div class="skill-card scale-in"><span>05</span><h3>Surgical Instrument &amp; Operating Room Prep</h3></div>
+          <div class="skill-card scale-in"><span>06</span><h3>Time Management &amp; Task Prioritization</h3></div>
+          <div class="skill-card scale-in"><span>07</span><h3>Healthcare Record Management &amp; Basic IT</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section language-section">
+      <div class="container language-inner fade-up">
+        <div><p class="eyebrow">06 / COMMUNICATION</p><h2>Languages</h2></div>
+        <div class="language-list"><span>English</span><span>Hindi</span><span>Malayalam</span></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-inner fade-up">
+        <p class="eyebrow">07 / GET IN TOUCH</p>
+        <h2>Let’s make a difference<br><em>through better care.</em></h2>
+        <p class="contact-copy">For nursing opportunities and professional enquiries, please get in touch.</p>
+        <div class="contact-actions">
+          <a class="button button-light" href="mailto:yafiyavarghe777@gmail.com">Email Yafiya <span>↗</span></a>
+          <a class="contact-phone" href="tel:+971564600915">0564600915</a>
+        </div>
+        <div class="contact-details"><span>Sharjah, UAE</span><span>Visit Visa</span><span>MOH Licensed Registered Nurse</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">YV</span><span>Yafiya Varghese</span></a>
+      <p>© <span id="year"></span> Yafiya Varghese. All rights reserved.</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // === Mobile Menu ===
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+
+    // === Dynamic Year ===
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // === Theme Toggle (Dark / Light) ===
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+        themeToggle.setAttribute("title", "Switch to light mode");
+      } else {
+        root.removeAttribute("data-theme");
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+        themeToggle.setAttribute("title", "Switch to dark mode");
+      }
+    }
+
+    // Restore saved preference (or system preference)
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const newTheme = isDark ? "light" : "dark";
+      applyTheme(newTheme);
+      localStorage.setItem("theme", newTheme);
+      showToast(newTheme === "dark" ? "Dark mode enabled" : "Light mode enabled");
+    });
+
+    // === Resume Download (generates a styled PDF via print dialog) ===
+    const resumeBtn = document.getElementById("resumeBtn");
+
+    resumeBtn.addEventListener("click", () => {
+      showToast("Opening print dialog — choose 'Save as PDF' to download");
+
+      // Build a clean, print-friendly resume document
+      const resumeHTML = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="utf-8">
+          <title>Yafiya Varghese — Resume</title>
+          <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+              font-family: 'DM Sans', Arial, sans-serif;
+              color: #202b29;
+              line-height: 1.6;
+              padding: 48px 56px;
+              max-width: 820px;
+              margin: 0 auto;
+              background: #fff;
+            }
+            .header { border-bottom: 3px solid #315e52; padding-bottom: 20px; margin-bottom: 24px; }
+            h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+            .subtitle { color: #315e52; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+            .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12px; color: #687572; }
+            .contact span { display: inline-flex; align-items: center; gap: 5px; }
+            h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600; color: #315e52; margin: 24px 0 10px; padding-bottom: 5px; border-bottom: 1px solid #dce3df; }
+            p, li { font-size: 12px; color: #3c4a45; line-height: 1.7; }
+            ul { padding-left: 18px; }
+            li { margin-bottom: 5px; }
+            .job-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+            .job-title { font-size: 14px; font-weight: 700; }
+            .job-meta { font-size: 11px; color: #687572; }
+            .job-place { font-size: 12px; color: #315e52; font-weight: 600; margin-bottom: 6px; }
+            .skills-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+            .skills-list span { background: #e9efeb; color: #315e52; font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+            .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+            .edu-item { margin-bottom: 8px; }
+            .edu-item strong { font-size: 12.5px; }
+            .edu-item span { display: block; font-size: 11px; color: #687572; }
+            .footer-note { margin-top: 30px; padding-top: 14px; border-top: 1px solid #dce3df; font-size: 10px; color: #8a9691; text-align: center; }
+            @media print {
+              body { padding: 30px 40px; }
+              h2 { page-break-after: avoid; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>Yafiya Varghese</h1>
+            <div class="subtitle">MOH Licensed Registered Nurse</div>
+            <div class="contact">
+              <span>✉ yafiyavarghe777@gmail.com</span>
+              <span>☎ +971 56 460 0915</span>
+              <span>⌖ Sharjah, UAE</span>
+              <span>▣ Visit Visa</span>
+            </div>
+          </div>
+
+          <h2>Professional Summary</h2>
+          <p>Qualified nursing professional committed to upholding the highest standards of patient care with integrity, diligence, and professionalism. Dedicated to supporting healthcare teams with reliability and loyalty while continually developing clinical experience through hands-on practice and evidence-based learning. Seeking a nursing role to contribute to patient well-being, organizational excellence, and long-term service within a trusted healthcare institution.</p>
+
+          <h2>Professional Experience</h2>
+          <div class="job-header">
+            <span class="job-title">Staff Nurse – Medical &amp; Surgical Ward</span>
+            <span class="job-meta">10/08/2025 – 30/10/2026</span>
+          </div>
+          <div class="job-place">GEM Hospital &amp; Research Centre · Kerala, India</div>
+          <ul>
+            <li>Delivered comprehensive nursing care to adult medical and surgical patients following evidence-based clinical practices.</li>
+            <li>Performed thorough patient assessments and continuously monitored vital signs, identifying and reporting clinical changes promptly.</li>
+            <li>Administered oral, intravenous, intramuscular, and subcutaneous medications safely according to physician prescriptions.</li>
+            <li>Assisted in preoperative preparation and provided postoperative monitoring and recovery care.</li>
+            <li>Performed IV cannulation, managed intravenous fluids, and maintained vascular access devices.</li>
+            <li>Provided wound assessment, sterile dressing changes, and pressure injury prevention according to infection control protocols.</li>
+            <li>Assisted physicians during medical procedures, emergency interventions, and bedside treatments.</li>
+            <li>Collected blood samples and other diagnostic specimens while ensuring patient comfort and safety.</li>
+            <li>Collaborated with multidisciplinary healthcare teams to develop and implement individualized patient care plans.</li>
+          </ul>
+
+          <h2>Education</h2>
+          <div class="edu-item">
+            <strong>Bachelor of Science in Nursing</strong>
+            <span>Krishna Institute of Medical Science</span>
+          </div>
+
+          <h2>Certifications &amp; Licenses</h2>
+          <div class="grid-2">
+            <div class="edu-item"><strong>Basic Life Support (BLS)</strong><span>Basic Life Support Certification</span></div>
+            <div class="edu-item"><strong>MOH Registered Nurse</strong><span>Ministry of Health Registered Nurse</span></div>
+          </div>
+
+          <h2>Key Competencies</h2>
+          <div class="skills-list">
+            <span>Patient Care &amp; Compassionate Support</span>
+            <span>Vital Signs Monitoring &amp; Documentation</span>
+            <span>Medication Administration &amp; IV Insertion</span>
+            <span>Wound Dressing &amp; Basic First Aid</span>
+            <span>Surgical Instrument &amp; OR Prep</span>
+            <span>Time Management &amp; Task Prioritization</span>
+            <span>Healthcare Record Management &amp; Basic IT</span>
+          </div>
+
+          <h2>Languages</h2>
+          <p>English · Hindi · Malayalam</p>
+
+          <div class="footer-note">Yafiya Varghese — Registered Nurse (MOH) · Sharjah, UAE</div>
+        </body>
+        </html>
+      `;
+
+      // Open a new window, write the resume, and trigger print
+      const printWindow = window.open("", "_blank", "width=900,height=700");
+      if (!printWindow) {
+        showToast("Please allow pop-ups to download the resume");
+        return;
+      }
+      printWindow.document.open();
+      printWindow.document.write(resumeHTML);
+      printWindow.document.close();
+
+      printWindow.onload = function () {
+        printWindow.focus();
+        printWindow.print();
+      };
+      // Fallback if onload already fired
+      setTimeout(() => {
+        try {
+          printWindow.focus();
+          printWindow.print();
+        } catch (e) { /* no-op */ }
+      }, 400);
+    });
+
+    // === Toast Helper ===
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // === Scroll Animations (Intersection Observer) ===
+    const animatedElements = document.querySelectorAll(
+      ".fade-up, .fade-left, .fade-right, .scale-in"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    animatedElements.forEach((el) => observer.observe(el));
+
+    // Immediately reveal elements already in the viewport on load
+    window.addEventListener("load", () => {
+      animatedElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) {
+          el.classList.add("visible");
+        }
+      });
+    });
+
+    // === Skill card stagger on reveal ===
+    const skillCards = document.querySelectorAll(".skill-card");
+    const skillObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            card.style.transitionDelay = (index * 0.06) + "s";
+            card.classList.add("visible");
+            skillObserver.unobserve(card);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    skillCards.forEach((card) => skillObserver.observe(card));
+  </script>
+</body>
+</html>
